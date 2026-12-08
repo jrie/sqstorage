@@ -63,6 +63,13 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
   }
 }
 if ($_SERVER['REQUEST_METHOD'] == 'GET') {
+  if ($useRegistration && (isset($_GET['setCategoryId']) || isset($_GET['resetSubcategoryId']) || isset($_GET['to']) || isset($_GET['removeCategory']) || isset($_GET['removeSubcategory']))) {
+    if (!isset($user) || !isset($user['usergroupid']) || (int)$user['usergroupid'] === 2) {
+      $error = gettext('Zugriff verweigert!');
+      include 'accessdenied.php';
+      die();
+    }
+  }
   if (isset($_GET['setCategoryId']) && !empty($_GET['setCategoryId']) && isset($_GET['to']) && !empty($_GET['to'])) {
     $newCategory = DB::queryFirstRow('SELECT `id`, `amount` FROM `headCategories` WHERE `id`=%d', (int)$_GET['to']);
 

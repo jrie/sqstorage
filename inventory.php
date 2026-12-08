@@ -211,6 +211,13 @@ if (isset($_GET['storageid']) && !empty($_GET['storageid']) && !isset($_GET['ite
   //----- P2 - OK
   //----- P3 + OK
 } else if (isset($_GET['storageid']) && !empty($_GET['storageid']) && isset($_GET['itemid']) && !empty($_GET['itemid'])) {
+  if ($useRegistration) {
+    if (!isset($user) || !isset($user['usergroupid']) || (int)$user['usergroupid'] === 2) {
+      $error = gettext('Zugriff verweigert!');
+      include 'accessdenied.php';
+      die();
+    }
+  }
 
   $storeId = (int)$_GET['storageid'];
   $itemId = (int)$_GET['itemid'];
